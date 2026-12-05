@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111026">
+    <title>Afterglow — A Pixel Runner</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Afterglow home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>AFTERGLOW<small>A WORLD BETWEEN WORLDS</small></span>
+        </a>
+        <div class="top-actions">
+          <span class="world-status"><i id="phase-dot"></i><span id="phase-label">DAWN WORLD</span></span>
+          <span class="shard-status"><span aria-hidden="true">✧</span> <b id="shard-count">0 / 7</b></span>
+          <button class="icon-button" id="pause-button" type="button" aria-label="Pause game" title="Pause (Esc)">Ⅱ</button>
+        </div>
+      </header>
+
+      <section class="game-frame" aria-label="Afterglow platform game">
+        <canvas id="game" aria-label="Pixel-art platform game. Use arrow keys or A and D to move, space to jump, X to shift worlds, and R to rewind."></canvas>
+        <div class="screen" id="screen">
+          <div class="screen-card">
+            <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE LIGHT GOES A LONG WAY <span class="eyebrow-line"></span></div>
+            <h1 id="screen-title">AFTER<span>GLOW</span></h1>
+            <p id="screen-copy">The sun forgot how to set. The moon forgot how to rise.<br>Find the echoes between them — and bring the sky back to life.</p>
+            <button class="start-button" id="start-button" type="button">BEGIN THE JOURNEY <span aria-hidden="true">→</span></button>
+            <div class="screen-hint">A/D OR ←/→ MOVE <i>·</i> SPACE JUMP <i>·</i> X SHIFT <i>·</i> R REWIND</div>
+          </div>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <div class="touch-controls" aria-label="Touch controls">
+          <div class="touch-move">
+            <button type="button" data-control="left" aria-label="Move left">◀</button>
+            <button type="button" data-control="right" aria-label="Move right">▶</button>
+          </div>
+          <div class="touch-actions">
+            <button type="button" data-control="shift" aria-label="Shift worlds">✦</button>
+            <button type="button" data-control="jump" aria-label="Jump">▲</button>
+            <button type="button" data-control="rewind" aria-label="Rewind">↶</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="game-footer">
+        <p><span class="keycap">X</span> SHIFT REALITY <span class="footer-divider">/</span> SWITCH MID-AIR TO ECHO-HOP</p>
+        <p><span class="keycap">R</span> REWIND <span class="footer-divider">/</span> EARN A CHARGE EVERY 2 ECHOES</p>
+        <p class="footer-note">5 ECHOES OPEN THE GATE. THE REST ARE JUST FOR YOU.</p>
+      </footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
