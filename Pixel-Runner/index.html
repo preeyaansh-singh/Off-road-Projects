@@ -12,24 +12,52 @@
       <header class="topbar">
         <a class="brand" href="#" aria-label="Afterglow home">
           <span class="brand-mark" aria-hidden="true">✦</span>
-          <span>AFTERGLOW<small>A WORLD BETWEEN WORLDS</small></span>
+          <span class="brand-copy"><strong>AFTERGLOW</strong><small>PLAY THE IN-BETWEEN</small></span>
         </a>
         <div class="top-actions">
-          <span class="world-status"><i id="phase-dot"></i><span id="phase-label">DAWN WORLD</span></span>
-          <span class="shard-status"><span aria-hidden="true">✧</span> <b id="shard-count">0 / 7</b></span>
-          <button class="icon-button" id="pause-button" type="button" aria-label="Pause game" title="Pause (Esc)">Ⅱ</button>
+          <div class="world-status">
+            <i id="phase-dot"></i>
+            <span class="status-copy"><small>YOU ARE IN</small><b id="phase-label">DAWN WORLD</b></span>
+          </div>
+          <div class="shard-status">
+            <span class="shard-glyph" aria-hidden="true">✧</span>
+            <span class="status-copy"><small>ECHOES FOUND</small><b id="shard-count">0 <span>/ 7</span></b></span>
+          </div>
+          <div class="rewind-status" aria-label="Rewind charges">
+            <span class="rewind-glyph" aria-hidden="true">↶</span>
+            <span class="status-copy"><small>REWINDS</small><b id="rewind-count">0</b></span>
+          </div>
+          <button class="icon-button" id="pause-button" type="button" aria-label="Pause game" title="Pause (Esc)">
+            <span aria-hidden="true">Ⅱ</span>
+          </button>
         </div>
       </header>
+
+      <section class="journey" aria-label="Journey progress">
+        <div class="journey-label"><span>THE LONG WAY HOME</span><span>GATE <i>·</i> 5 ECHOES</span></div>
+        <div class="journey-track" id="journey-progress" role="progressbar" aria-label="Journey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="3">
+          <span class="journey-fill" id="journey-fill"></span>
+          <i class="journey-marker marker-one" aria-hidden="true"></i>
+          <i class="journey-marker marker-two" aria-hidden="true"></i>
+          <i class="journey-marker marker-three" aria-hidden="true"></i>
+          <i class="journey-end" aria-hidden="true">✦</i>
+        </div>
+      </section>
 
       <section class="game-frame" aria-label="Afterglow platform game">
         <canvas id="game" aria-label="Pixel-art platform game. Use arrow keys or A and D to move, space to jump, X to shift worlds, and R to rewind."></canvas>
         <div class="screen" id="screen">
           <div class="screen-card">
-            <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE LIGHT GOES A LONG WAY <span class="eyebrow-line"></span></div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> A STORY IN TWO SKIES <span class="eyebrow-line"></span></div>
             <h1 id="screen-title">AFTER<span>GLOW</span></h1>
             <p id="screen-copy">The sun forgot how to set. The moon forgot how to rise.<br>Find the echoes between them — and bring the sky back to life.</p>
-            <button class="start-button" id="start-button" type="button">BEGIN THE JOURNEY <span aria-hidden="true">→</span></button>
-            <div class="screen-hint">A/D OR ←/→ MOVE <i>·</i> SPACE JUMP <i>·</i> X SHIFT <i>·</i> R REWIND</div>
+            <button class="start-button" id="start-button" type="button">STEP INTO THE STORY <span aria-hidden="true">→</span></button>
+            <div class="screen-controls" aria-label="Game controls">
+              <span><kbd>A</kbd><kbd>D</kbd> MOVE</span>
+              <span><kbd>SPACE</kbd> JUMP</span>
+              <span><kbd>X</kbd> SHIFT</span>
+              <span><kbd>R</kbd> REWIND</span>
+            </div>
           </div>
         </div>
         <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -47,9 +75,10 @@
       </section>
 
       <footer class="game-footer">
-        <p><span class="keycap">X</span> SHIFT REALITY <span class="footer-divider">/</span> SWITCH MID-AIR TO ECHO-HOP</p>
-        <p><span class="keycap">R</span> REWIND <span class="footer-divider">/</span> EARN A CHARGE EVERY 2 ECHOES</p>
-        <p class="footer-note">5 ECHOES OPEN THE GATE. THE REST ARE JUST FOR YOU.</p>
+        <p class="footer-tip"><span class="tip-icon">✦</span><span><b>SHIFT REALITY</b><small>Change worlds mid-air to echo-hop.</small></span></p>
+        <span class="footer-rule" aria-hidden="true"></span>
+        <p class="footer-tip"><span class="tip-icon rewind-tip">↶</span><span><b>BEND TIME</b><small>Every two echoes earn a rewind.</small></span></p>
+        <span class="footer-objective"><i>✧</i> FIND 5 ECHOES TO OPEN THE GATE</span>
       </footer>
     </main>
     <script src="game.js"></script>

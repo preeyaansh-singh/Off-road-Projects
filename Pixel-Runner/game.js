@@ -10,6 +10,9 @@
   const phaseLabel = document.querySelector("#phase-label");
   const phaseDot = document.querySelector("#phase-dot");
   const shardCount = document.querySelector("#shard-count");
+  const rewindCount = document.querySelector("#rewind-count");
+  const journeyProgress = document.querySelector("#journey-progress");
+  const journeyFill = document.querySelector("#journey-fill");
   const pauseButton = document.querySelector("#pause-button");
   const toast = document.querySelector("#toast");
 
@@ -61,6 +64,7 @@
   let rewindCharges = 0;
   let deaths = 0;
   let tick = 0;
+  let lastProgress = -1;
   let toastTimer;
   let particles = [];
 
@@ -89,6 +93,16 @@
     phaseDot.style.background = player.phase === "dawn" ? "#ffc96a" : "#b9a2ff";
     phaseDot.style.boxShadow = player.phase === "dawn" ? "0 0 12px #ffc96a" : "0 0 12px #b9a2ff";
     shardCount.textContent = `${shards.filter(shard => shard.taken).length} / ${shards.length}`;
+    rewindCount.textContent = rewindCharges;
+    rewindCount.parentElement.setAttribute("aria-label", `${rewindCharges} rewind ${rewindCharges === 1 ? "charge" : "charges"}`);
+  }
+
+  function updateJourneyProgress() {
+    const progress = Math.round(player.x / (WORLD_W - player.w) * 100);
+    if (progress === lastProgress) return;
+    lastProgress = progress;
+    journeyFill.style.width = `${Math.max(3, progress)}%`;
+    journeyProgress.setAttribute("aria-valuenow", progress);
   }
 
   function startGame() {
@@ -292,6 +306,7 @@
         shard.taken = true;
         makeParticles(shard.x, shard.y, shard.phase === "dawn" ? "#ffd078" : "#c3a9ff", 20);
         const total = shards.filter(item => item.taken).length;
+        rewindCharges = Math.max(rewindCharges, Math.floor(total / 2));
         showToast(total % 2 === 0 ? "ECHO FOUND. REWIND CHARGED." : "ECHO FOUND. THE SKY STIRS.");
         updateHud();
       }
@@ -318,6 +333,7 @@
 
     const viewWidth = canvas.clientWidth / (canvas.clientHeight / WORLD_H);
     cameraX = Math.max(0, Math.min(WORLD_W - viewWidth, player.x - viewWidth * 0.38));
+    updateJourneyProgress();
   }
 
   function drawBackground(viewWidth) {
